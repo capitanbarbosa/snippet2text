@@ -1,10 +1,12 @@
 import AppKit
 import UserNotifications
 
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private var statusItem: NSStatusItem?
     private var statusMenu: NSMenu?
     private var restoreWorkItem: DispatchWorkItem?
+    private var messagePopover: NSPopover?
+    private var popoverEventMonitors: [Any] = []
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
@@ -71,7 +73,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         } catch {
             NSSound.beep()
             showStatus("!", restoreAfter: 1.6)
-            notify(title: "Snippet2Text", body: error.localizedDescription)
+            showErrorPopup(error)
         }
     }
 
@@ -105,6 +107,115 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if image == nil {
             button.title = "Aa"
         }
+    }
+
+    private func showErrorPopup(_ error: Error) {
+        let title: String
+        let message: String
+        if let error = error as? Snippet2TextError {
+            title = error.popupTitle
+            message = error.localizedDescription
+        } else {
+            title = "Couldn't extract text"
+            message = error.localizedDescription
+        }
+        showMessagePopup(title: title, message: message)
+    }
+
+    private func showMessagePopup(title: String, message: String) {
+        closeMessagePopup()
+
+        let titleField = NSTextField(labelWithString: title)
+        titleField.font = .systemFont(ofSize: 13, weight: .semibold)
+        titleField.lineBreakMode = .byWordWrapping
+        titleField.maximumNumberOfLines = 2
+
+        let messageField = NSTextField(wrappingLabelWithString: message)
+        messageField.font = .systemFont(ofSize: 12)
+        messageField.textColor = .secondaryLabelColor
+        messageField.preferredMaxLayoutWidth = 252
+
+        let stack = NSStackView(views: [titleField, messageField])
+        stack.orientation = .vertical
+        stack.alignment = .leading
+        stack.spacing = 4
+        stack.edgeInsets = NSEdgeInsets(top: 12, left: 14, bottom: 12, right: 14)
+        stack.frame.size = stack.fittingSize
+
+        let controller = NSViewController()
+        controller.view = stack
+
+        let popover = NSPopover()
+        popover.contentSize = stack.fittingSize
+        popover.contentViewController = controller
+        popover.behavior = .transient
+        popover.animates = true
+        popover.delegate = self
+
+        // Accessory apps don't become key on their own, so AppKit's
+        // built-in "click outside" handling never fires. Activate
+        // briefly and watch mouse-downs ourselves.
+        NSApp.activate(ignoringOtherApps: true)
+        if let button = statusItem?.button {
+            popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+        }
+        messagePopover = popover
+        startPopoverDismissMonitors()
+    }
+
+    private func closeMessagePopup() {
+        stopPopoverDismissMonitors()
+        messagePopover?.performClose(nil)
+        messagePopover = nil
+    }
+
+    func popoverDidClose(_ notification: Notification) {
+        stopPopoverDismissMonitors()
+        messagePopover = nil
+    }
+
+    private func startPopoverDismissMonitors() {
+        stopPopoverDismissMonitors()
+        let mouseMask: NSEvent.EventTypeMask = [.leftMouseDown, .rightMouseDown, .otherMouseDown]
+
+        let global = NSEvent.addGlobalMonitorForEvents(matching: mouseMask) { [weak self] _ in
+            self?.closeMessagePopup()
+        }
+        if let global {
+            popoverEventMonitors.append(global)
+        }
+
+        let local = NSEvent.addLocalMonitorForEvents(matching: mouseMask) { [weak self] event in
+            guard let self else { return event }
+            if self.isEventInsidePopover(event) {
+                return event
+            }
+            self.closeMessagePopup()
+            return event
+        }
+        if let local {
+            popoverEventMonitors.append(local)
+        }
+
+        let keys = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            if event.keyCode == 53 {
+                self?.closeMessagePopup()
+                return nil
+            }
+            return event
+        }
+        if let keys {
+            popoverEventMonitors.append(keys)
+        }
+    }
+
+    private func stopPopoverDismissMonitors() {
+        popoverEventMonitors.forEach { NSEvent.removeMonitor($0) }
+        popoverEventMonitors.removeAll()
+    }
+
+    private func isEventInsidePopover(_ event: NSEvent) -> Bool {
+        event.window === messagePopover?.contentViewController?.view.window
     }
 
     private func preview(_ text: String) -> String {

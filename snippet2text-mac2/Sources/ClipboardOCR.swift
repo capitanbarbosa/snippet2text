@@ -7,14 +7,27 @@ enum Snippet2TextError: LocalizedError {
     case noText
     case vision(Error)
 
+    var popupTitle: String {
+        switch self {
+        case .noImage:
+            return "No image on the clipboard"
+        case .unreadableImage:
+            return "Couldn't read that image"
+        case .noText:
+            return "No text found"
+        case .vision:
+            return "Couldn't extract text"
+        }
+    }
+
     var errorDescription: String? {
         switch self {
         case .noImage:
-            return "Copy a screenshot first (Cmd+Ctrl+Shift+4), then click the menu bar icon."
+            return "Copy a screenshot with Cmd+Ctrl+Shift+4, then click the icon again."
         case .unreadableImage:
-            return "Could not read the clipboard image."
+            return "The clipboard did not contain a usable image."
         case .noText:
-            return "No text found in the image."
+            return "Vision did not find any text in the screenshot."
         case .vision(let error):
             return error.localizedDescription
         }

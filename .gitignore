@@ -1,0 +1,10 @@
+.venv-mac/
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.pyc
+.DS_Store
+image.png
+snippet2text-mac2/dist/
+snippet2text-mac2/Assets/*.iconset/

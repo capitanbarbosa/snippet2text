@@ -25,8 +25,8 @@ Tech Stack / Tools:
 
   - For Mac, you can use:
           brew install tesseract
-          pip install Pillow pytesseract pyperclip
-          brew install pngpaste
+          pip3 install -r requirements-mac.txt
+          brew install pngpaste   # only needed for the original CLI script
 
 
 2. Once installed, we get our script. → https://github.com/capitanbarbosa/snippet2text
@@ -38,6 +38,18 @@ Tech Stack / Tools:
 3. Get AutoHotMenu pie menu → create a menu, set up keyboard shortcut.
 
 4. Call the snippet2text script from the shortcut.
+
+## Mac menu bar app
+
+The supported Mac menu bar build is the native Swift app in [`snippet2text-mac2`](snippet2text-mac2):
+
+```bash
+cd snippet2text-mac2
+./build.sh
+open dist/Snippet2Text.app
+```
+
+Left-click the viewfinder icon to OCR the clipboard. It uses Apple Vision, not Tesseract. Details are in that folder’s README.
 
 ![snippet2text-demoVid](https://user-images.githubusercontent.com/65256527/229378550-78eaee33-f6b3-4c84-bb12-ec3925e995eb.gif)
 

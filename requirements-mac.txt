@@ -1,0 +1,7 @@
+Pillow
+pytesseract
+pyperclip
+rumps
+# 12.x dropped working Python 3.9 wheels; 11.1 is the last clean one.
+pyobjc-core==11.1
+pyobjc-framework-Cocoa==11.1

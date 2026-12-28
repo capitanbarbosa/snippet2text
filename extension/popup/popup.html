@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Snippet2text</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="../icons/icon32.png" alt="" width="22" height="22" />
+      <h1>Snippet2text</h1>
+      <span class="sub">OCR Image Reader</span>
+    </header>
+
+    <button id="snip" class="primary">Snip text from this page <kbd>Alt+Shift+S</kbd></button>
+
+    <div id="drop" tabindex="0">
+      <strong>Paste an image</strong> (Ctrl/Cmd+V), drop one here, or
+      <label class="link">browse<input id="file" type="file" accept="image/*" hidden /></label>
+    </div>
+
+    <textarea id="out" placeholder="Recognised text appears here…" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="copy" disabled>Copy</button>
+      <button id="clear" disabled>Clear</button>
+      <span id="status" aria-live="polite"></span>
+    </div>
+
+    <fieldset>
+      <legend>Output</legend>
+      <label><input type="radio" name="mode" value="asis" /> As-is <small>(code, paragraphs)</small></label>
+      <label><input type="radio" name="mode" value="oneline" /> Single line</label>
+      <label><input type="radio" name="mode" value="alnum" /> Letters &amp; digits only <small>(refs, codes)</small></label>
+      <label class="chk"><input type="checkbox" id="autoCopy" /> Copy to clipboard automatically after a snip</label>
+    </fieldset>
+
+    <details id="hist"><summary>Recent</summary><ul id="list"></ul></details>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

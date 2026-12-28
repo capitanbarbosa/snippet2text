@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../extension/popup/popup.css">
+<style>
+html{color-scheme:light}
+body{width:1280px;height:800px;margin:0;padding:0;overflow:hidden;background:linear-gradient(135deg,#1d3b8b,#4f8cff);position:relative;font-family:-apple-system,system-ui,sans-serif}
+.left{position:absolute;left:80px;top:250px;width:500px;color:#fff}
+.left h1{font-size:54px;line-height:1.1;margin:0 0 20px}
+.left p{font-size:22px;line-height:1.5;opacity:.92;margin:0}
+.card{position:absolute;right:90px;top:40px;width:360px;zoom:1.25;background:#fff;color:#1c2030;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.card .pop{padding:12px}
+textarea{height:96px}
+</style></head><body>
+<div class="left"><h1>Paste an image.<br>Get the text.</h1><p>Snip any part of a page, or paste, drop or browse an image. Recognition runs locally in your browser, so nothing is uploaded.</p></div>
+<div class="card"><div class="pop">
+<header><img src="../extension/icons/icon32.png" width="22" height="22"><h1>Snippet2text</h1><span class="sub">OCR Image Reader</span></header>
+<button class="primary" style="width:100%">Snip text from this page <kbd>Alt+Shift+S</kbd></button>
+<div id="drop"><strong>Paste an image</strong> (Ctrl/Cmd+V), drop one here, or <span class="link">browse</span></div>
+<textarea>Reference TRX-4821-0093-77X
+Account ES91 2100 0418 4502 0005 1332
+Amount € 1,284.50</textarea>
+<div class="row"><button>Copy</button><button>Clear</button><span id="status" class="ok">Text copied to clipboard</span></div>
+<fieldset><legend>Output</legend>
+<label><input type="radio" checked> As-is <small>(code, paragraphs)</small></label>
+<label><input type="radio"> Single line</label>
+<label><input type="radio"> Letters &amp; digits only <small>(refs, codes)</small></label>
+<label class="chk"><input type="checkbox" checked> Copy to clipboard automatically after a snip</label></fieldset>
+</div></div>
+</body></html>

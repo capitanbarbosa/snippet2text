@@ -1,9 +1,11 @@
 import AppKit
+import ServiceManagement
 import UserNotifications
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private var statusItem: NSStatusItem?
     private var statusMenu: NSMenu?
+    private var startupItem: NSMenuItem?
     private var restoreWorkItem: DispatchWorkItem?
     private var messagePopover: NSPopover?
     private var popoverEventMonitors: [Any] = []
@@ -39,6 +41,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             keyEquivalent: ""
         ))
         menu.addItem(.separator())
+        let startup = NSMenuItem(
+            title: "Run at Startup",
+            action: #selector(toggleRunAtStartup),
+            keyEquivalent: ""
+        )
+        menu.addItem(startup)
+        startupItem = startup
         menu.addItem(NSMenuItem(
             title: "Quit Snippet2Text",
             action: #selector(quit),
@@ -58,9 +67,41 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     private func showMenu() {
         guard let statusItem, let button = statusItem.button, let statusMenu else { return }
+        // Re-read every time: the user can change it in System Settings.
+        updateStartupItem()
         statusItem.menu = statusMenu
         button.performClick(nil)
         statusItem.menu = nil
+    }
+
+    private func updateStartupItem() {
+        switch SMAppService.mainApp.status {
+        case .enabled:
+            startupItem?.state = .on
+        case .requiresApproval:
+            startupItem?.state = .mixed
+        default:
+            startupItem?.state = .off
+        }
+    }
+
+    @objc private func toggleRunAtStartup() {
+        let service = SMAppService.mainApp
+        do {
+            switch service.status {
+            case .enabled:
+                try service.unregister()
+            case .requiresApproval:
+                // Turned off in System Settings; only the user can allow it again.
+                SMAppService.openSystemSettingsLoginItems()
+            default:
+                try service.register()
+            }
+        } catch {
+            NSSound.beep()
+            showMessagePopup(title: "Couldn't change Run at Startup", message: error.localizedDescription)
+        }
+        updateStartupItem()
     }
 
     @objc private func extractClicked() {

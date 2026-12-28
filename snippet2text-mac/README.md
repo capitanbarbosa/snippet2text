@@ -16,7 +16,7 @@ A viewfinder icon appears on the right side of the menu bar.
 1. Copy a screenshot with **Cmd+Ctrl+Shift+4**.
 2. **Left-click** the icon. The recognized text replaces the clipboard.
 3. Paste anywhere.
-4. **Right-click** the icon to quit.
+4. **Right-click** the icon to toggle **Run at Startup** or to quit.
 
 The icon flashes `…` while reading, `✓` on success, and `!` if there is no image (or no text).
 
@@ -37,7 +37,7 @@ Requires macOS 13+. No Homebrew dependencies.
 
 ## Install / share
 
-Copy `dist/Snippet2Text.app` to `/Applications`. To start it at login: **System Settings → General → Login Items**.
+Copy `dist/Snippet2Text.app` to `/Applications`. To start it at login, right-click the icon and check **Run at Startup** (it also appears under **System Settings → General → Login Items**).
 
 The app is ad-hoc signed. On another Mac, first launch is usually right-click → **Open**, or:
 

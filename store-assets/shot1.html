@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:800px;overflow:hidden;font:16px -apple-system,system-ui,sans-serif;background:#e9edf5;position:relative}
+.bar{position:relative;z-index:5;height:64px;background:#fff;border-bottom:1px solid #d8dce6;display:flex;align-items:center;padding:0 24px;gap:16px}
+.url{flex:1;height:36px;border-radius:18px;background:#eef1f7;padding:8px 18px;color:#5b6272;font-size:14px}
+.ext{position:relative;width:34px;height:34px}.ext img{width:34px;height:34px;border-radius:8px}
+.badge{position:absolute;right:-6px;bottom:-6px;background:#188038;color:#fff;font:700 12px sans-serif;border-radius:8px;padding:1px 5px}
+.hl{position:absolute;top:130px;left:0;right:0;text-align:center}
+h2{font-size:40px;color:#16181f;margin-bottom:10px}
+.hl p{font-size:20px;color:#4b5263}
+.inv{position:absolute;left:260px;top:260px;width:760px;background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(30,40,80,.18);padding:34px 44px;color:#1c2030}
+.inv h3{font-size:22px;margin-bottom:18px}
+.inv .r{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eceff5;font-size:20px;font-family:ui-monospace,Menlo,monospace}
+.inv .r span:first-child{color:#7a8296;font-family:-apple-system,sans-serif}
+.sel{position:absolute;left:236px;top:337px;width:812px;height:100px;border:2px solid #4f8cff;background:rgba(79,140,255,.12);box-shadow:0 0 0 2000px rgba(0,0,0,.35)}
+.toast{z-index:6;position:absolute;right:28px;bottom:28px;width:360px;padding:14px 18px;border-radius:12px;color:#fff;background:rgba(20,20,24,.94);font-size:15px;line-height:1.45;box-shadow:0 8px 28px rgba(0,0,0,.4)}
+.toast small{display:block;opacity:.7;margin-bottom:4px}
+.cap{position:absolute;left:0;right:0;top:700px;text-align:center;color:#fff;font-size:15px;z-index:3}
+</style></head><body>
+<div class="bar"><div class="url">bank.example.com/statement</div><div class="ext"><img src="icon-128.png"><span class="badge">✓</span></div></div>
+<div class="hl"><h2>Payment confirmation</h2><p>Reference numbers locked inside images and PDFs</p></div>
+<div class="inv"><h3>Transfer details</h3>
+<div class="r"><span>Reference</span><span>TRX-4821-0093-77X</span></div>
+<div class="r"><span>Account</span><span>ES91 2100 0418 4502 0005 1332</span></div>
+<div class="r"><span>Amount</span><span>€ 1,284.50</span></div>
+<div class="r" style="border:0"><span>Date</span><span>2026-12-26</span></div></div>
+<div class="sel" style="z-index:2"></div>
+<div class="toast"><small>Text copied to clipboard</small>Reference TRX-4821-0093-77X<br>Account ES91 2100 0418 4502 0005 1332</div>
+</body></html>

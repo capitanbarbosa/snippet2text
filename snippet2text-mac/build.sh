@@ -19,6 +19,7 @@ swiftc -parse-as-library \
   -framework AppKit \
   -framework Vision \
   -framework UserNotifications \
+  -framework ServiceManagement \
   -o "$MACOS/Snippet2Text" \
   "$ROOT/Sources/"*.swift
 
@@ -32,4 +33,4 @@ echo
 echo "Built $APP"
 echo "Launch with:  open \"$APP\""
 echo "Left-click the viewfinder icon in the menu bar to OCR the clipboard."
-echo "Right-click the icon for Quit."
+echo "Right-click the icon for Run at Startup and Quit."

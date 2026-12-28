@@ -1,0 +1,9 @@
+bin/
+obj/
+*.user
+*.msix
+*.msixupload
+*.cer
+*.pfx
+AppPackages/
+BundleArtifacts/

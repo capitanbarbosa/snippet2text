@@ -41,15 +41,24 @@ Tech Stack / Tools:
 
 ## Mac menu bar app
 
-The supported Mac menu bar build is the native Swift app in [`snippet2text-mac2`](snippet2text-mac2):
+The supported Mac menu bar build is the native Swift app in [`snippet2text-mac`](snippet2text-mac):
 
 ```bash
-cd snippet2text-mac2
+cd snippet2text-mac
 ./build.sh
 open dist/Snippet2Text.app
 ```
 
 Left-click the viewfinder icon to OCR the clipboard. It uses Apple Vision, not Tesseract. Details are in that folder’s README.
+
+## Windows app
+
+The Store-ready Windows build is in [`windows`](windows). Left-click the taskbar icon to open the app; right-click it for quick actions. It uses Windows OCR, so Tesseract is not required.
+
+```powershell
+cd windows
+dotnet run --project Snippet2Text
+```
 
 ![snippet2text-demoVid](https://user-images.githubusercontent.com/65256527/229378550-78eaee33-f6b3-4c84-bb12-ec3925e995eb.gif)
 

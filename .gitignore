@@ -8,3 +8,8 @@ __pycache__/
 image.png
 snippet2text-mac2/dist/
 snippet2text-mac2/Assets/*.iconset/
+windows/**/bin/
+windows/**/obj/
+windows/**/*.user
+windows/**/*.msix
+windows/**/*.msixupload
